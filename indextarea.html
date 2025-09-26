@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head style="background-color: aliceblue;">
+    <meta charset="UTF-8">
+    <title style="color: blue;font-weight: bolder;">Lista de Tareas</title>
+</head>
+<body style="background-color:aliceblue;">
+
+    <h1 style="color: blue;">Lista de Tareas</h1>
+    <p style="color: mediumblue;">Número de tareas: <span id="contador">0</span></p>
+
+    <ul id="lista-tareas" style="color: slateblue;"></ul>
+
+    <button onclick="agregarTarea()" style="color:white; background-color: green;" >Agregar Tarea</button>
+     <script>
+        // Iniciamos el contador en 0. 
+        let contador = 0;
+        function agregarTarea() {
+            const listaTareas = document.getElementById("lista-tareas");
+            //  Creamos un nuevo elemento de lista
+            const nuevaTarea = document.createElement("li");
+
+            //  aumenta uno en el contadr 
+            contador++;
+            
+            nuevaTarea.textContent = "Tarea " + contador;
+
+           // Agregamos el nuevo elemento li al final del contenedor ul
+            listaTareas.appendChild(nuevaTarea);
+         
+            const spanContador = document.getElementById("contador");
+
+           // Actualiza el texto del span con el nuevo valor del contador
+            spanContador.textContent = contador;
+        }
+    </script>
+</body>
+</html>
